@@ -1,0 +1,1 @@
+select * from {{ ref('fct_streams') }} where ms_played < 0

@@ -1,0 +1,7 @@
+spotify_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../spotify.duckdb
+      threads: 4

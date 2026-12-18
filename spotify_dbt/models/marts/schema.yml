@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: fct_streams
+    description: One row per music play from the extended streaming history, with session id and time parts.
+    columns:
+      - name: stream_id
+        description: Hash of timestamp, track and ms played.
+        tests: [unique, not_null]
+      - name: session_id
+        tests: [not_null]
+      - name: ms_played
+        tests: [not_null]
+  - name: dim_artists
+    columns:
+      - name: artist_name
+        tests: [unique, not_null]
+  - name: fct_sessions
+    columns:
+      - name: session_id
+        tests: [unique, not_null]
+  - name: mart_artist_pairs
+    description: Artists played back to back within a session, at least 3 times. Feeds the recommender seed.
