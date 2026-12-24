@@ -2,8 +2,6 @@
 
 An analytics engineering project built on my own Spotify extended streaming history (about 293,000 music plays, 2014–2026, with regular listening from 2018). Raw JSON is loaded into DuckDB, transformed with dbt into tested and documented models, and explored in a Jupyter notebook.
 
-> **Before publishing:** anything in `[brackets]` is something I could not confirm from the notebook output. Fill it in or delete it.
-
 ## Questions I wanted to answer
 
 - Which artists and albums did I listen to most each year, and which albums did I keep coming back to year after year?
@@ -75,30 +73,6 @@ notebooks/spotify_analytics.ipynb
 - A singular test that no play has negative playtime
 - [Any other tests you added]
 - Generated docs and lineage with `dbt docs generate`
-
-![dbt lineage graph](docs/lineage.png)
-
-## How to run
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install duckdb dbt-duckdb jupyterlab pandas matplotlib
-
-# 1. Put Streaming_History_Audio_*.json files in data/raw/
-python load_raw.py
-
-# 2. Build, test and document the models
-cd spotify_dbt
-dbt build --profiles-dir .
-dbt docs generate --profiles-dir .
-dbt docs serve --profiles-dir .
-
-# 3. Explore
-cd ..
-jupyter lab        # open notebooks/spotify_analytics.ipynb
-```
-
-The raw data is not included, so you need your own export to reproduce the results.
 
 ## Findings
 
