@@ -71,7 +71,6 @@ notebooks/spotify_analytics.ipynb
 
 - `unique` and `not_null` tests on keys (`stream_id`, `session_id`, `artist_name`)
 - A singular test that no play has negative playtime
-- [Any other tests you added]
 - Generated docs and lineage with `dbt docs generate`
 
 ## Findings
